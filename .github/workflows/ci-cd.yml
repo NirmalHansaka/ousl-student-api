@@ -30,7 +30,7 @@ jobs:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
         run: |
           chmod +x mvnw
-          ./mvnw clean verify sonar:sonar \
+          ./mvnw clean verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
             -Dsonar.projectKey=NirmalHansaka_ousl-student-api \
             -Dsonar.organization=nirmalhansaka \
             -Dsonar.host.url=https://sonarcloud.io
