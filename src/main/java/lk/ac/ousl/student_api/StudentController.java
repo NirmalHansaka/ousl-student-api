@@ -26,7 +26,8 @@ public class StudentController {
 	}
 
 	@PostMapping
-	public ResponseEntity<Student> createStudent(@RequestBody Student student) {
+	public ResponseEntity<Student> createStudent(@RequestBody StudentRequest request) {
+		Student student = new Student(request.name(), request.email(), request.courseCode());
 		Student saved = repository.save(student);
 		return ResponseEntity.status(HttpStatus.CREATED).body(saved);
 	}
